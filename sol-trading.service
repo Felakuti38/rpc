@@ -1,0 +1,49 @@
+[Unit]
+Description=Solana Trading RPC Node - Optimized for Bots
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=1
+User=root
+LimitNOFILE=2000000
+LimitNPROC=1000000
+LimitCORE=infinity
+LimitMEMLOCK=infinity
+TasksMax=infinity
+LogRateLimitIntervalSec=0
+
+# Performance Optimizations
+CPUSchedulingPolicy=fifo
+CPUSchedulingPriority=99
+IOSchedulingClass=realtime
+IOSchedulingPriority=0
+Nice=-20
+
+# Memory Management
+MemoryMax=90%
+MemorySwapMax=0
+OOMScoreAdjust=-1000
+
+# CPU Affinity (adjust based on your CPU cores)
+# CPUAffinity=0-15
+
+Environment="PATH=/bin:/usr/bin:/root/.local/share/solana/install/active_release/bin"
+Environment="RUST_BACKTRACE=1"
+Environment="RUST_LOG=warn,solana_runtime::bank=warn,solana_metrics=warn"
+Environment="SOLANA_METRICS_CONFIG=host=http://127.0.0.1:8086,db=solana,u=admin,p=admin"
+
+ExecStartPre=/bin/bash -c 'echo 3 > /proc/sys/vm/drop_caches'
+ExecStartPre=/bin/bash -c 'echo madvise > /sys/kernel/mm/transparent_hugepage/enabled'
+ExecStartPre=/bin/bash -c 'echo madvise > /sys/kernel/mm/transparent_hugepage/defrag'
+ExecStart=/root/sol/bin/trading-rpc.sh
+ExecReload=/bin/kill -USR1 $MAINPID
+
+# Watchdog
+WatchdogSec=30s
+
+[Install]
+WantedBy=multi-user.target
