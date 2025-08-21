@@ -1,0 +1,66 @@
+{
+  "libpath": "/root/sol/bin/yellowstone-grpc-geyser-release/lib/libyellowstone_grpc_geyser.so",
+  "log": {
+      "level": "warn"
+  },
+  "grpc": {
+      "address": "127.0.0.1:10900",
+      "compression": {
+          "accept": ["zstd"],
+          "send": ["zstd"]
+      },
+      "max_decoding_message_size": "16_777_216",
+      "snapshot_plugin_channel_capacity": "100_000_000",
+      "snapshot_client_channel_capacity": "100_000_000",
+      "channel_capacity": "500_000",
+      "unary_concurrency_limit": 5000,
+      "unary_disabled": false,
+      "filters": {
+          "accounts": {
+              "max": 1000,
+              "any": false,
+              "account_max": 1000,
+              "account_reject": [],
+              "owner_max": 100,
+              "owner_reject": []
+          },
+          "slots": {
+              "max": 10
+          },
+          "transactions": {
+              "max": 10000,
+              "any": false,
+              "account_include_max": 1000,
+              "account_include_reject": [],
+              "account_exclude_max": 100,
+              "account_required_max": 100
+          },
+          "transactions_status": {
+              "max": 10000,
+              "any": false,
+              "account_include_max": 1000,
+              "account_include_reject": [],
+              "account_exclude_max": 100,
+              "account_required_max": 100
+          },
+          "blocks": {
+              "max": 10,
+              "account_include_max": 1000,
+              "account_include_any": false,
+              "account_include_reject": [],
+              "include_transactions": true,
+              "include_accounts": true,
+              "include_entries": false
+          },
+          "blocks_meta": {
+              "max": 10
+          },
+          "entries": {
+              "max": 10
+          }
+      }
+  },
+  "prometheus": {
+      "address": "127.0.0.1:8999"
+  }
+}

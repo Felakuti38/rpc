@@ -1,0 +1,103 @@
+#!/bin/bash
+
+# Solana Trading RPC Node - Optimized for High-Performance Trading Bots
+# Non-voting, Private, Snapshot-pruned configuration
+
+RUST_LOG=warn agave-validator \
+ --geyser-plugin-config /root/sol/bin/yellowstone-config.json \
+ --ledger /root/sol/ledger \
+ --accounts /root/sol/accounts \
+ --identity /root/sol/bin/validator-keypair.json \
+ --snapshots /root/sol/snapshot \
+ --log /root/solana-trading-rpc.log \
+ --entrypoint entrypoint.mainnet-beta.solana.com:8001 \
+ --entrypoint entrypoint2.mainnet-beta.solana.com:8001 \
+ --entrypoint entrypoint3.mainnet-beta.solana.com:8001 \
+ --entrypoint entrypoint4.mainnet-beta.solana.com:8001 \
+ --entrypoint entrypoint5.mainnet-beta.solana.com:8001 \
+ --known-validator Certusm1sa411sMpV9FPqU5dXAYhmmhygvxJ23S6hJ24 \
+ --known-validator 7Np41oeYqPefeNQEHSv1UDhYrehxin3NStELsSKCT4K2 \
+ --known-validator GdnSyH3YtwcxFvQrVVJMm1JhTS4QVX7MFsX56uJLUfiZ \
+ --known-validator CakcnaRDHka2gXyfbEd2d3xsvkJkqsLw2akB3zsN1D2S \
+ --known-validator DE1bawNcRJB9rVm3buyMVfr8mBEoyyu73NBovf2oXJsJ \
+ --expected-genesis-hash 5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d \
+ --only-known-rpc \
+ --no-voting \
+ --private-rpc \
+ --rpc-bind-address 127.0.0.1 \
+ --rpc-port 8899 \
+ --full-rpc-api \
+ --rpc-threads 16 \
+ --rpc-niceness-adjustment -10 \
+ --rpc-bigtable-timeout 30 \
+ --rpc-send-transaction-retry-ms 500 \
+ --rpc-send-transaction-leader-forward-count 4 \
+ --rpc-send-transaction-service-max-retries 3 \
+ --enable-rpc-transaction-history \
+ --enable-extended-tx-metadata-storage \
+ --rpc-pubsub-enable-block-subscription \
+ --rpc-pubsub-enable-vote-subscription \
+ --rpc-pubsub-max-connections 5000 \
+ --rpc-pubsub-max-fragment-size 65536 \
+ --rpc-pubsub-max-in-buffer-capacity 100000 \
+ --rpc-pubsub-max-out-buffer-capacity 100000 \
+ --rpc-pubsub-max-active-subscriptions 100000 \
+ --account-index spl-token-mint \
+ --account-index spl-token-owner \
+ --account-index program-id \
+ --account-index-include-key TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA \
+ --account-index-include-key 11111111111111111111111111111111 \
+ --account-index-include-key AddressLookupTab1e1111111111111111111111111 \
+ --account-index-include-key ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL \
+ --account-index-include-key metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s \
+ --account-index-include-key JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 \
+ --account-index-include-key whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc \
+ --account-index-include-key 675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8 \
+ --account-index-include-key EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm \
+ --account-index-include-key 9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin \
+ --account-index-include-key 5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1 \
+ --account-index-include-key srmqPvymJeFKQ4zGQed1GFppgkRHL9kaELCbyksJtPX \
+ --account-index-include-key So11111111111111111111111111111111111111112 \
+ --account-index-include-key EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v \
+ --account-index-include-key Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB \
+ --account-index-include-key mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So \
+ --account-index-exclude-key Sysvar1111111111111111111111111111111111111 \
+ --disable-banking-trace \
+ --no-poh-speed-test \
+ --no-os-memory-stats-reporting \
+ --no-os-network-stats-reporting \
+ --no-os-cpu-stats-reporting \
+ --no-os-disk-stats-reporting \
+ --skip-startup-ledger-verification \
+ --no-check-vote-account \
+ --no-port-check \
+ --no-untrusted-rpc \
+ --limit-ledger-size 50000000 \
+ --accounts-db-skip-shrink \
+ --accounts-db-cache-limit-mb 8000 \
+ --accounts-index-memory-limit-mb 4096 \
+ --accounts-index-scan-results-limit-mb 2048 \
+ --disable-accounts-disk-index \
+ --accounts-shrink-optimize-total-space true \
+ --accounts-shrink-ratio 0.90 \
+ --full-snapshot-interval-slots 25000 \
+ --incremental-snapshot-interval-slots 100 \
+ --maximum-full-snapshots-to-retain 2 \
+ --maximum-incremental-snapshots-to-retain 4 \
+ --snapshot-version 1.18.0 \
+ --minimal-snapshot-download-speed 20000000 \
+ --maximum-snapshot-download-abort 5 \
+ --incremental-snapshot-archive-path /root/sol/snapshot \
+ --snapshot-archive-format zstd \
+ --wal-recovery-mode skip_any_corrupted_record \
+ --dynamic-port-range 8000-8020 \
+ --gossip-port 8001 \
+ --tpu-enable-udp \
+ --tpu-connection-pool-size 4 \
+ --maximum-local-snapshot-age 2000 \
+ --health-check-slot-distance 150 \
+ --no-wait-for-vote-to-start-leader \
+ --use-snapshot-archives-at-startup when-newest \
+ --allow-private-addr \
+ --enable-bigtable-ledger-upload false \
+ --enable-bigtable-block-upload false
