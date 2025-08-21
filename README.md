@@ -199,9 +199,9 @@ sudo ufw enable
 sudo ufw allow 22
 sudo ufw allow 8000:8020/tcp
 sudo ufw allow 8000:8020/udp
-sudo ufw allow 8899 # HTTP port
-sudo ufw allow 8900 # WebSocket port
-sudo ufw allow 10900 # GRPC port
+## Note: RPC/WS/GRPC are private by default (localhost-only)
+# If you need remote private access, use SSH tunnel or a reverse proxy with IP allowlist
+# Do NOT expose 8899/8900/10900 directly to the internet
 
 sudo ufw status
 ```
@@ -235,10 +235,11 @@ RUST_LOG=warn agave-validator \
  --expected-genesis-hash 5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d \
  --only-known-rpc \
  --disable-banking-trace \
- --rpc-bind-address 0.0.0.0 \
+ --rpc-bind-address 127.0.0.1 \
  --rpc-port 8899 \
  --full-rpc-api \
  --private-rpc \
+ # RPC is private and bound to localhost
  --no-voting \
  --dynamic-port-range 8000-8020 \
  --wal-recovery-mode skip_any_corrupted_record \

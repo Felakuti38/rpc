@@ -8,5 +8,5 @@ ufw enable
 sudo ufw allow 22
 sudo ufw allow 8000:8020/tcp
 sudo ufw allow 8000:8020/udp
-sudo ufw allow 8899 # http 端口
-sudo ufw allow 8900 # websocket 端口
+# 不再对外开放本地 RPC/WS 端口，RPC 将仅绑定到 127.0.0.1
+# 如需远程私有访问，请使用 SSH 隧道或反向代理的严格白名单
