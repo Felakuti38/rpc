@@ -21,7 +21,7 @@ RUST_LOG=warn agave-validator \
  --expected-genesis-hash 5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d \
  --only-known-rpc \
  --disable-banking-trace \
- --rpc-bind-address 0.0.0.0 \
+ --rpc-bind-address 127.0.0.1 \
  --rpc-port 8899 \
  --full-rpc-api \
  --private-rpc \
@@ -36,4 +36,6 @@ RUST_LOG=warn agave-validator \
  --rpc-bigtable-timeout 300 \
  --full-snapshot-interval-slots 1577880000 \
  --incremental-snapshot-interval-slots 788940000 \
- --incremental-snapshot-archive-path /root/sol/snapshot
+ --incremental-snapshot-archive-path /root/sol/snapshot \
+ --snapshot-interval-slots 1000 \
+ --maximum-local-snapshot-age 1000
