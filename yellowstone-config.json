@@ -4,7 +4,7 @@
       "level": "info"
   },
   "grpc": {
-      "address": "0.0.0.0:10900",
+      "address": "127.0.0.1:10900",
       "compression": {
           "accept": ["gzip", "zstd"],
           "send": ["gzip", "zstd"]
